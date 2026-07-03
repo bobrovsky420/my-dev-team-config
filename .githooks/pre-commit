@@ -1,7 +1,7 @@
 #!/bin/sh
-# Blocks a commit when models.yaml has been edited but the generated files in
-# the sibling consumer checkouts (my-dev-team, my-dev-team-vs-code) were not
-# regenerated. Activate once per clone with:
+# Blocks a commit when models.yaml or a shared partial has been edited but the
+# generated files in the sibling consumer checkouts (my-dev-team,
+# my-dev-team-vs-code) were not regenerated. Activate once per clone with:
 #   git config core.hooksPath .githooks
 root="$(git rev-parse --show-toplevel)"
 [ -d "$root/../my-dev-team" ] && [ -d "$root/../my-dev-team-vs-code" ] || exit 0
@@ -28,9 +28,11 @@ if ! python_bin="$(find_python)"; then
     exit 0
 fi
 
-if ! "$python_bin" "$root/scripts/sync_models.py" --check; then
-    echo ""
-    echo "pre-commit: the generated model files are out of sync with models.yaml."
-    echo "Run: python scripts/sync_models.py  - then commit here and in the consumer repos."
-    exit 1
-fi
+for script in sync_models.py sync_partials.py; do
+    if ! "$python_bin" "$root/scripts/$script" --check; then
+        echo ""
+        echo "pre-commit: generated files are out of sync with this repo."
+        echo "Run: python scripts/$script  - then commit here and in the consumer repos."
+        exit 1
+    fi
+done
