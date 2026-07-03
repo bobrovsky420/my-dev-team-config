@@ -42,6 +42,22 @@ The script writes:
 the sync. Both carry a GENERATED marker. Requires Python 3.10+ and PyYAML
 (`pip install pyyaml`).
 
+### Drift guard (pre-commit hooks)
+
+All three repos carry a committed `.githooks/pre-commit` that runs the
+`--check` mode and blocks the commit while any generated file is stale - here
+so an edited `models.yaml` cannot be committed before syncing, in the consumer
+repos so a hand-edited generated file cannot slip in. The hooks skip silently
+on machines where the sibling checkouts are absent. They resolve a Python
+interpreter themselves - preferring the my-dev-team venv, since a bare
+`python` on PATH may lack PyYAML - and when no interpreter with PyYAML exists
+they warn and let the commit through rather than block it. Git does not
+activate committed hooks by itself; enable them once per clone, in each repo:
+
+```sh
+git config core.hooksPath .githooks
+```
+
 ## Registry schema (`models.yaml`)
 
 Each entry under `models:`:
