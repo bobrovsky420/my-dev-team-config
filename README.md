@@ -19,9 +19,12 @@ format from it (TODO 1.1 "One shared model registry" in my-dev-team/TODO.md).
 | `scripts/sync_models.py` | Generates both apps' native registries from `models.yaml` |
 | `scripts/sync_partials.py` | Copies the partials into both apps, GENERATED-marked |
 
-Planned next (see my-dev-team/TODO.md chapter 1): the remaining pieces of the
-unified agent config format (1.3) - frontmatter keys and the
-`{{tools}}`/`{{skills}}`/`{{environment}}` placeholder conventions.
+The unified agent config format (TODO 1.3) is converged as of 2026-07-03:
+one include syntax (`{{ include <name> [if [not] <flag>] }}`), one capability
+vocabulary, shared sampling keys (`temperature`/`top_p`/`top_k`) and
+render-or-strip `{{tools}}`/`{{skills}}`/`{{environment}}` placeholders in
+both loaders. Natural next step: graduate shared agent bodies into this repo
+the way the partials did.
 
 ## Syncing
 
@@ -113,19 +116,14 @@ over-scaffolding ban), `code-style`, `faithful-reporting` and `tdd`.
 
 ## Unified capability vocabulary
 
-One superset merged from both apps (TODO 1.2), used verbatim by my-dev-team's
-router and translated into vs-code's 7-name dialect by the sync:
+One superset merged from both apps (TODO 1.2), used **verbatim by both
+routers** since vs-code 0.79.0 widened its enum (the sync used to fold the two
+code capabilities into `coding` and rename `fast-utility` to `speed`; vs-code
+still accepts those legacy names as aliases in hand-written config like
+`myDevTeam.customModels`):
 
-| Unified | my-dev-team | vs-code |
-|---|---|---|
-| `reasoning` | `reasoning` | `reasoning` |
-| `code-generation` | `code-generation` | folds into `coding` (max with code-analysis) |
-| `code-analysis` | `code-analysis` | folds into `coding` (max with code-generation) |
-| `classification` | new, usable now | `classification` |
-| `planning` | `planning` | `planning` |
-| `fast-utility` | `fast-utility` | `speed` |
-| `structured-output` | new, usable now | `structured-output` |
-| `long-context` | new, usable now | `long-context` |
+`reasoning`, `code-generation`, `code-analysis`, `classification`,
+`planning`, `fast-utility`, `structured-output`, `long-context`.
 
 Scores sit on one dense absolute scale (the vs-code convention, kept as the
 fresher of the two): 0.9x means frontier-grade, 0.5 middling, 0.3 weak. The old
@@ -157,7 +155,7 @@ lists (in `scripts/sync_models.py`) in sync with my-dev-team's
 | grok (xAI) | yes | not yet (TODO 3.6) |
 | mistral | yes | not yet (TODO 3.6) |
 | azure-openai / azure-anthropic | yes | not yet (TODO 3.6) |
-| zai | not yet (TODO 2.11) | yes |
+| zai | yes | yes |
 | llamacpp | not yet (TODO 2.11) | yes |
 
 ## Adding or changing a model
