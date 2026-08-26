@@ -92,6 +92,8 @@ Each entry under `models:`:
 
 Top-level, consumed only by my-dev-team's `llms.yaml`:
 
+- `providers` - per-provider runtime defaults such as Groq's `rpm` request
+  budget.
 - `compound_providers` - pseudo-providers (like `free`) whose members reference
   registry ids; each member is emitted with an explicit `provider:` field so
   the factory dispatches to the real backend.

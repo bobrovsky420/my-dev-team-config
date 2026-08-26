@@ -28,6 +28,11 @@
 
 version: 1
 
+# Provider-level runtime defaults emitted into my-dev-team's llms.yaml.
+providers:
+    groq:
+        rpm: 30
+
 models:
     # ------------------------------------------------------------- anthropic
     - id: anthropic-opus
@@ -97,91 +102,71 @@ models:
           Requires an Anthropic API key.
 
     # ---------------------------------------------------------------- openai
-    - id: openai-gpt55
-      label: GPT-5.5 (OpenAI)
+    - id: openai-gpt56-sol
+      label: GPT-5.6 Sol (OpenAI)
       provider: openai
-      also_via: [azure-openai]
-      model: gpt-5.5
+      model: gpt-5.6-sol
+      context_window: 1050000
       capabilities:
-          reasoning: 0.98
+          reasoning: 0.99
+          code-generation: 0.98
+          code-analysis: 0.98
+          classification: 0.92
+          planning: 0.98
+          fast-utility: 0.65
+          structured-output: 0.98
+          long-context: 1.0
+      complexity_fit: {low: 0.3, medium: 0.8, high: 1.0}
+      pricing: {input: 4.0, output: 20.0}
+      notes: |
+          OpenAI's flagship GPT-5.6 tier for complex professional work, reasoning,
+          planning, and demanding code tasks. It has a 1.05M-token context window.
+          The OpenAI integration uses the Responses API. Requires an OpenAI API key.
+          Capability scores are provisional registry estimates.
+
+    - id: openai-gpt56-terra
+      label: GPT-5.6 Terra (OpenAI)
+      provider: openai
+      model: gpt-5.6-terra
+      context_window: 1050000
+      capabilities:
+          reasoning: 0.95
           code-generation: 0.95
           code-analysis: 0.95
-          classification: 0.9
-          planning: 0.96
-          fast-utility: 0.4
-          structured-output: 0.95
-          long-context: 0.85
-      complexity_fit: {low: 0.4, medium: 0.9, high: 1.0}
-      pricing: {input: null, output: null}
-      notes: |
-          OpenAI's flagship reasoning model: top-tier reasoning and planning with
-          strong code work. Slower and paid, so reserve it for demanding tasks.
-          Requires an OpenAI API key. Capability scores are provisional registry
-          estimates and the context window is unverified, so it is left unset.
-
-    - id: openai-gpt51-codex-mini
-      label: GPT-5.1 Codex Mini (OpenAI)
-      provider: openai
-      model: gpt-5.1-codex-mini
-      capabilities:
-          reasoning: 0.85
-          code-generation: 0.92
-          code-analysis: 0.9
-          classification: 0.8
-          planning: 0.82
-          fast-utility: 0.75
-          structured-output: 0.9
-          long-context: 0.85
-      complexity_fit: {low: 0.7, medium: 1.0, high: 0.9}
-      pricing: {input: null, output: null}
-      notes: |
-          OpenAI's compact code specialist: strong generation and editing of code at
-          lower cost and latency than the flagship. Requires an OpenAI API key.
-          Capability scores are provisional registry estimates and the context window
-          is unverified, so it is left unset.
-
-    - id: openai-gpt41
-      label: GPT-4.1 (OpenAI)
-      provider: openai
-      model: gpt-4.1
-      context_window: 1047576
-      capabilities:
-          reasoning: 0.9
-          code-generation: 0.9
-          code-analysis: 0.9
-          classification: 0.88
-          planning: 0.88
-          fast-utility: 0.75
-          structured-output: 0.92
+          classification: 0.92
+          planning: 0.94
+          fast-utility: 0.78
+          structured-output: 0.96
           long-context: 1.0
-      complexity_fit: {low: 0.7, medium: 1.0, high: 0.8}
-      pricing: {input: null, output: null}
+      complexity_fit: {low: 0.7, medium: 1.0, high: 0.85}
+      pricing: {input: 2.0, output: 12.0}
       notes: |
-          OpenAI's flagship general-purpose model: strong all-round reasoning, improved
-          coding and instruction following, and reliable structured output at moderate
-          latency. Requires an OpenAI API key.
+          OpenAI's balanced GPT-5.6 tier: strong reasoning, planning, and code quality
+          at lower cost and latency than Sol. It has a 1.05M-token context window.
+          The OpenAI integration uses the Responses API. Requires an OpenAI API key.
+          Capability scores are provisional registry estimates.
 
-    - id: openai-gpt41-mini
-      label: GPT-4.1 Mini (OpenAI)
+    - id: openai-gpt56-luna
+      label: GPT-5.6 Luna (OpenAI)
       provider: openai
-      model: gpt-4.1-mini
-      context_window: 1047576
+      model: gpt-5.6-luna
+      context_window: 1050000
       capabilities:
-          reasoning: 0.7
-          code-generation: 0.7
-          code-analysis: 0.7
-          classification: 0.82
-          planning: 0.68
-          fast-utility: 0.88
-          structured-output: 0.85
-          long-context: 0.95
-      complexity_fit: {low: 1.0, medium: 0.6, high: 0.3}
-      pricing: {input: null, output: null}
+          reasoning: 0.8
+          code-generation: 0.8
+          code-analysis: 0.8
+          classification: 0.9
+          planning: 0.78
+          fast-utility: 0.98
+          structured-output: 0.9
+          long-context: 1.0
+      complexity_fit: {low: 1.0, medium: 0.65, high: 0.3}
+      pricing: {input: 0.2, output: 1.2}
       notes: |
-          OpenAI's fast, low-cost GPT-4.1 variant: good for quick utility work and
-          structured decisions, with the same very large context window as GPT-4.1.
-          Requires an OpenAI API key. Capability scores are provisional registry
-          estimates.
+          OpenAI's efficient GPT-5.6 tier for cost-sensitive, high-volume workloads and
+          fast utility tasks. It has a 1.05M-token context window. The OpenAI integration
+          uses the Responses API. Requires an OpenAI API key. Capability scores are
+          provisional registry estimates.
 
     # ---------------------------------------------------- azure-openai extras
     - id: azure-gpt54-mini

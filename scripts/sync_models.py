@@ -85,6 +85,12 @@ def validate(registry: dict) -> None:
     models = registry.get('models') or []
     if not models:
         fail('no models defined')
+    for provider, settings in (registry.get('providers') or {}).items():
+        if provider not in DEVTEAM_PROVIDERS:
+            fail(f'provider defaults name unsupported my-dev-team provider {provider!r}')
+        rpm = settings.get('rpm')
+        if rpm is not None and (not isinstance(rpm, int) or isinstance(rpm, bool) or rpm <= 0):
+            fail(f'{provider}: rpm must be a positive integer')
     seen_ids = set()
     for entry in models:
         model_id = entry.get('id')
@@ -167,6 +173,9 @@ def emit_llms_yaml(registry: dict) -> str:
         if not section:
             continue
         lines.append(f'    {provider}:')
+        provider_defaults = (registry.get('providers') or {}).get(provider, {})
+        if 'rpm' in provider_defaults:
+            lines.append(f'        rpm: {provider_defaults["rpm"]}')
         lines.append('        models:')
         for entry in section:
             lines.extend(emit_model_block(entry, ' ' * 12, provider_field=None))
