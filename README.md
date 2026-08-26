@@ -81,10 +81,12 @@ Each entry under `models:`:
 | `label` | yes | User-facing display name (vs-code model picker) |
 | `provider` | yes | Primary hosting provider (see the provider matrix below) |
 | `also_via` | no | Extra providers serving the same model - the Azure mirrors. Places a copy in those `llms.yaml` sections |
+| `via_models` | no | Provider-to-model mapping for an `also_via` backend whose deployment name differs from the primary model id |
 | `model` | yes | Provider-specific model name: the Ollama tag or the API model id |
 | `context_window` | no | Tokens. Omit when unverified - consumers then skip context-window checks |
 | `thinking` | Ollama only | Whether the reasoning stream is enabled (my-dev-team's per-model Ollama flag) |
 | `triage_only` | no | vs-code only: eligible for the internal triage classifier, never real work |
+| `auto_route` | no | Defaults to `true`; `false` keeps a model explicitly pinnable while excluding it from Auto/provider routing |
 | `capabilities` | yes | Unified vocabulary (below), dense absolute scores in `[0, 1]` |
 | `complexity_fit` | yes | Score multiplier per task complexity (`low`/`medium`/`high`), unique maximum required |
 | `pricing` | yes | `{input, output}` in USD per million tokens. `null` until seeded from LiteLLM's pricing registry (TODO 3.1); `0` for local models |

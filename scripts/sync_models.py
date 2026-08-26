@@ -21,7 +21,10 @@ Dialect translation rules:
     to be unique.
   - providers: each app only receives models on providers it can instantiate
     (see the two lists below). An entry's `also_via` providers additionally
-    place a copy in those llms.yaml sections (the Azure mirrors).
+    place a copy in those llms.yaml sections (the Azure mirrors), with an
+    optional provider-specific model name from `via_models`.
+  - routing: `auto_route: false` keeps a model available for an explicit pin
+    while excluding it from each consumer's automatic candidate pool.
   - compound providers (`free`) and `aliases` exist only in llms.yaml.
 
 Usage, from anywhere (paths default to sibling checkouts of this repo):
@@ -107,6 +110,16 @@ def validate(registry: dict) -> None:
         for extra in entry.get('also_via', []):
             if extra not in KNOWN_PROVIDERS:
                 fail(f'{model_id}: unknown also_via provider {extra!r}')
+        via_models = entry.get('via_models') or {}
+        if not isinstance(via_models, dict):
+            fail(f'{model_id}: via_models must be a provider-to-model mapping')
+        for via_provider, via_model in via_models.items():
+            if via_provider not in entry.get('also_via', []):
+                fail(f'{model_id}: via_models provider {via_provider!r} is not in also_via')
+            if not isinstance(via_model, str) or not via_model:
+                fail(f'{model_id}: via_models value for {via_provider!r} must be a non-empty string')
+        if 'auto_route' in entry and not isinstance(entry['auto_route'], bool):
+            fail(f'{model_id}: auto_route must be a boolean')
         for name, score in entry['capabilities'].items():
             if name not in UNIFIED_CAPABILITIES:
                 fail(f'{model_id}: unknown capability {name!r}')
@@ -138,8 +151,13 @@ def tier_of(entry: dict) -> str:
 
 # --------------------------------------------------------------- my-dev-team
 
-def emit_model_block(entry: dict, indent: str, provider_field: str | None) -> list[str]:
-    lines = [f"{indent}- id: '{entry['model']}'"]
+def emit_model_block(
+    entry: dict,
+    indent: str,
+    provider_field: str | None,
+    model_name: str | None = None,
+) -> list[str]:
+    lines = [f"{indent}- id: '{model_name or entry['model']}'"]
     field = indent + '  '
     if provider_field:
         lines.append(f'{field}provider: {provider_field}')
@@ -147,6 +165,8 @@ def emit_model_block(entry: dict, indent: str, provider_field: str | None) -> li
         lines.append(f'{field}thinking: {str(entry.get("thinking", True)).lower()}')
     if 'context_window' in entry:
         lines.append(f'{field}context_window: {entry["context_window"]}')
+    if entry.get('auto_route') is False:
+        lines.append(f'{field}auto_route: false')
     lines.append(f'{field}capabilities:')
     for name in UNIFIED_CAPABILITIES:
         if name in entry['capabilities']:
@@ -178,7 +198,10 @@ def emit_llms_yaml(registry: dict) -> str:
             lines.append(f'        rpm: {provider_defaults["rpm"]}')
         lines.append('        models:')
         for entry in section:
-            lines.extend(emit_model_block(entry, ' ' * 12, provider_field=None))
+            via_model = (entry.get('via_models') or {}).get(provider)
+            lines.extend(emit_model_block(
+                entry, ' ' * 12, provider_field=None, model_name=via_model
+            ))
     by_id = {entry['id']: entry for entry in models}
     for compound, spec in (registry.get('compound_providers') or {}).items():
         lines.append(f'    {compound}:  # {spec["description"]}')
@@ -215,6 +238,8 @@ def emit_vscode_model(entry: dict) -> str:
     lines.append(f'tier: {tier_of(entry)}')
     if entry.get('triage_only'):
         lines.append('triageOnly: true')
+    if entry.get('auto_route') is False:
+        lines.append('autoRoute: false')
     lines.append('capabilities:')
     for name in UNIFIED_CAPABILITIES:
         if name in entry['capabilities']:
