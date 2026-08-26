@@ -240,6 +240,97 @@ models:
           and fast utility work while retaining a roughly 1M-token context window.
           Requires a Google (Gemini) API key. Capability scores are provisional estimates.
 
+    # ------------------------------------------------------------------- kimi
+    - id: kimi-k3
+      label: Kimi K3 (Moonshot AI)
+      provider: kimi
+      model: kimi-k3
+      context_window: 1048576
+      capabilities:
+          reasoning: 0.99
+          code-generation: 0.98
+          code-analysis: 0.98
+          classification: 0.92
+          planning: 0.99
+          fast-utility: 0.55
+          structured-output: 0.98
+          long-context: 1.0
+      complexity_fit: {low: 0.3, medium: 0.8, high: 1.0}
+      pricing: {input: null, output: null}
+      notes: |
+          Moonshot AI's most capable flagship for long-horizon coding, knowledge work,
+          deep reasoning, and visual understanding, with a 1M-token context window.
+          Thinking is always enabled. The integration uses the OpenAI-compatible Chat
+          Completions API and requires a MOONSHOT_API_KEY. Capability scores are
+          provisional registry estimates; pricing is unseeded.
+
+    - id: kimi-k27-code
+      label: Kimi K2.7 Code (Moonshot AI)
+      provider: kimi
+      model: kimi-k2.7-code
+      context_window: 262144
+      capabilities:
+          reasoning: 0.96
+          code-generation: 1.0
+          code-analysis: 0.99
+          classification: 0.9
+          planning: 0.96
+          fast-utility: 0.55
+          structured-output: 0.96
+          long-context: 0.9
+      complexity_fit: {low: 0.35, medium: 0.8, high: 1.0}
+      pricing: {input: null, output: null}
+      notes: |
+          Moonshot AI's dedicated frontier coding model for reliable instruction
+          following, long-horizon software engineering, and agentic tool use. It has a
+          256K-token context window and always uses thinking mode. Requires a
+          MOONSHOT_API_KEY. Capability scores are provisional; pricing is unseeded.
+
+    - id: kimi-k27-code-highspeed
+      label: Kimi K2.7 Code HighSpeed (Moonshot AI)
+      provider: kimi
+      model: kimi-k2.7-code-highspeed
+      context_window: 262144
+      auto_route: false
+      capabilities:
+          reasoning: 0.96
+          code-generation: 1.0
+          code-analysis: 0.99
+          classification: 0.9
+          planning: 0.96
+          fast-utility: 0.9
+          structured-output: 0.96
+          long-context: 0.9
+      complexity_fit: {low: 0.5, medium: 1.0, high: 0.85}
+      pricing: {input: null, output: null}
+      notes: |
+          The higher-throughput endpoint for Kimi K2.7 Code, with the same coding and
+          reasoning capabilities and a 256K-token context window. It is available for
+          explicit pinning but excluded from Auto while Moonshot reports constrained
+          capacity. Requires a MOONSHOT_API_KEY. Pricing is unseeded.
+
+    - id: kimi-k26
+      label: Kimi K2.6 (Moonshot AI)
+      provider: kimi
+      model: kimi-k2.6
+      context_window: 262144
+      capabilities:
+          reasoning: 0.92
+          code-generation: 0.93
+          code-analysis: 0.93
+          classification: 0.9
+          planning: 0.91
+          fast-utility: 0.72
+          structured-output: 0.93
+          long-context: 0.9
+      complexity_fit: {low: 0.7, medium: 1.0, high: 0.8}
+      pricing: {input: null, output: null}
+      notes: |
+          Moonshot AI's balanced general-purpose frontier model for agent tasks,
+          reasoning, coding, and visual understanding. It has a 256K-token context
+          window and supports thinking and non-thinking modes. Requires a
+          MOONSHOT_API_KEY. Capability scores are provisional; pricing is unseeded.
+
     # ------------------------------------------------------------------ groq
     - id: groq-gpt-oss-120b
       label: GPT-OSS 120B (Groq)

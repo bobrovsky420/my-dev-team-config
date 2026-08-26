@@ -63,7 +63,7 @@ TIER_BY_LEVEL = {'low': 'simple', 'medium': 'moderate', 'high': 'complex'}
 # my-dev-team's LLMFactory._instantiate() and vs-code's config/providers.ts.
 DEVTEAM_PROVIDERS = [
     'groq', 'ollama', 'anthropic', 'openai', 'grok', 'google', 'mistral',
-    'azure-anthropic', 'azure-openai', 'deepseek', 'zai',
+    'azure-anthropic', 'azure-openai', 'deepseek', 'zai', 'kimi',
 ]
 VSCODE_PROVIDERS = [
     'ollama', 'llamacpp', 'openai', 'anthropic', 'groq', 'deepseek', 'zai',
