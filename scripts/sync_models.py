@@ -67,7 +67,7 @@ DEVTEAM_PROVIDERS = [
 ]
 VSCODE_PROVIDERS = [
     'ollama', 'llamacpp', 'openai', 'anthropic', 'groq', 'deepseek', 'zai',
-    'google',
+    'google', 'kimi',
 ]
 KNOWN_PROVIDERS = set(DEVTEAM_PROVIDERS) | set(VSCODE_PROVIDERS)
 
